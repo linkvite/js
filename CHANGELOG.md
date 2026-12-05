@@ -1,5 +1,11 @@
 # @linkvite/js
 
+## 4.1.0
+
+### Minor Changes
+
+- 560dc69: pdf highlighting
+
 ## 4.0.0
 
 ### Major Changes
