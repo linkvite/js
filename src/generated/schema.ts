@@ -2066,9 +2066,15 @@ export type components = {
             end: number | null;
             exact: string;
             id: string;
+            /** @enum {string} */
+            kind?: "html" | "pdf";
             note?: string;
+            prefix?: string;
+            renderer?: string;
+            selectors?: components["schemas"]["PDFSelectorInput"][];
             /** Format: int64 */
             start: number | null;
+            suffix?: string;
         };
         CreateHighlightResponse: {
             highlight: components["schemas"]["Highlighted"] | null;
@@ -2307,6 +2313,8 @@ export type components = {
             code: string;
         };
         Highlight: {
+            /** Format: int64 */
+            anchor_version: number;
             bookmark_id: string;
             /** @enum {string} */
             color: "lv-highlighter-1" | "lv-highlighter-2" | "lv-highlighter-3" | "lv-highlighter-4" | "lv-highlighter-5";
@@ -2316,9 +2324,15 @@ export type components = {
             end: number;
             exact: string;
             id: string;
+            /** @enum {string} */
+            kind: "html" | "pdf";
             note: string;
+            prefix: string;
+            renderer?: string;
+            selectors?: components["schemas"]["PDFSelector"][];
             /** Format: int64 */
             start: number;
+            suffix: string;
             /** Format: date-time */
             updated_at: string;
             user_id: string;
@@ -2327,7 +2341,11 @@ export type components = {
             body: components["schemas"]["HighlightedBody"][];
             bookmark_id: string;
             id: string;
+            /** @enum {string} */
+            kind?: "html" | "pdf";
             note: string;
+            renderer?: string;
+            selectors?: components["schemas"]["PDFSelector"][];
             target: components["schemas"]["HighlightedTarget"];
             type: string;
             user_id: string;
@@ -2345,8 +2363,10 @@ export type components = {
             /** Format: int64 */
             end: number;
             exact: string;
+            prefix?: string;
             /** Format: int64 */
             start: number;
+            suffix?: string;
             type: string;
         };
         ImportParsedItemsRequest: {
@@ -2536,6 +2556,28 @@ export type components = {
             title: string;
             type: string;
             url: string;
+        };
+        /** @description is one page's part of a PDF highlight, in pdf-annotator's native shape: character offsets into that page's pdf.js text layer, the quoted text, and the line boxes (quadpoints, PDF user space) to draw. */
+        PDFSelector: {
+            /** Format: int64 */
+            end: number;
+            /** Format: int64 */
+            page: number;
+            quadpoints?: number[];
+            quote: string;
+            /** Format: int64 */
+            start: number;
+        };
+        /** @description is one page's part of a PDF highlight, in pdf-annotator's native shape: character offsets into that page's pdf.js text layer, the quoted text, and the line boxes (quadpoints, PDF user space) to draw. */
+        PDFSelectorInput: {
+            /** Format: int64 */
+            end?: number;
+            /** Format: int64 */
+            page?: number;
+            quadpoints?: number[];
+            quote?: string;
+            /** Format: int64 */
+            start?: number;
         };
         PeopleResponse: {
             /** Format: int64 */
